@@ -1,0 +1,20 @@
+﻿{% extends 'base.html' %}
+{% block content %}
+<div class="row g-4">
+<div class="col-md-6">
+<div class="card shadow-sm p-4">
+<h4>Admin dashboard</h4>
+<p class="text-muted">Manage Bangalore contractors and monitor system activity.</p>
+</div>
+</div>
+<div class="col-md-6">
+<div class="card shadow-sm p-4">
+<h5>Quick stats</h5>
+<ul class="list-group list-group-flush">
+<li class="list-group-item">Total Bangalore contractors: <strong>{{ contractor_count }}</strong></li>
+<li class="list-group-item">Registered users: <strong>{{ user_count }}</strong></li>
+</ul>
+</div>
+</div>
+</div>
+{% endblock %}

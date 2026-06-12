@@ -1,0 +1,97 @@
+﻿{% extends 'base.html' %}
+{% block content %}
+<section class="hero">
+<div class="container">
+<div class="row align-items-center">
+<div class="col-lg-7">
+<h1 class="display-5 fw-bold">Find trusted contractors in Bangalore.</h1>
+<p class="lead">BuildConnect connects homeowners and businesses with verified local contractors across Bangalore’s best neighborhoods.</p>
+<a class="btn btn-light btn-lg me-2" href="/contractors">Browse Contractors</a>
+<a class="btn btn-outline-light btn-lg" href="/register">Join as Contractor</a>
+</div>
+<div class="col-lg-5 mt-4 mt-lg-0">
+<div class="card shadow-sm p-4 bg-white text-dark">
+<h5 class="mb-3">Search Bangalore contractors</h5>
+<form action="/contractors" method="get">
+<div class="mb-3">
+<select class="form-select" name="area">
+<option value="">All Bangalore Areas</option>
+{% for area in areas %}
+<option value="{{ area }}">{{ area }}</option>
+{% endfor %}
+</select>
+</div>
+<div class="mb-3">
+<input class="form-control" name="specialization" placeholder="e.g. Renovation, Plumbing, Electrical">
+</div>
+<button class="btn btn-primary w-100">Search by area or service</button>
+</form>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section class="py-5">
+<div class="container">
+<div class="row g-4 text-center mb-4">
+<div class="col-md-4">
+<div class="card feature-card p-4 h-100">
+<h5>Only Bangalore</h5>
+<p class="mb-0">All contractors are restricted to Bangalore and local neighborhoods for faster service.</p>
+</div>
+</div>
+<div class="col-md-4">
+<div class="card feature-card p-4 h-100">
+<h5>Verified Vendors</h5>
+<p class="mb-0">Trusted Bangalore teams with strong ratings and local customer reviews.</p>
+</div>
+</div>
+<div class="col-md-4">
+<div class="card feature-card p-4 h-100">
+<h5>Easy Booking</h5>
+<p class="mb-0">Quick search, clear profiles, and contractor details to help you decide faster.</p>
+</div>
+</div>
+</div>
+<h2 class="mb-4">Featured Bangalore contractors</h2>
+<div class="row g-4">
+{% for contractor in top_contractors %}
+<div class="col-md-6 col-lg-3">
+<div class="card h-100 shadow-sm">
+<div class="card-body">
+<h5 class="card-title">{{ contractor['company'] }}</h5>
+<p class="mb-2"><span class="badge bg-info text-dark">{{ contractor['area'] }}</span> <span class="badge bg-secondary">{{ contractor['specialization'] }}</span></p>
+<p class="card-text text-muted">{{ contractor['description'] }}</p>
+<p class="mb-0">Rating: {{ contractor['rating'] }}★</p>
+</div>
+</div>
+</div>
+{% endfor %}
+</div>
+</div>
+</section>
+<section class="py-5 bg-white">
+<div class="container">
+<div class="row align-items-center">
+<div class="col-lg-6">
+<h2>Why Bangalore users love BuildConnect</h2>
+<ul class="lh-lg">
+<li>Only Bangalore-based contractors in neighborhoods like Indiranagar and Whitefield.</li>
+<li>Verified ratings, services, and fast local project support.</li>
+<li>Simple search and contractor profiles that help you compare quickly.</li>
+</ul>
+</div>
+<div class="col-lg-6">
+<div class="card feature-card p-4">
+<h5>Top areas covered</h5>
+<div class="row g-2 mt-3">
+{% for area in areas[:6] %}
+<div class="col-6"><span class="badge bg-light text-dark w-100 py-2">{{ area }}</span></div>
+{% endfor %}
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+{% endblock %}

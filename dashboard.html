@@ -1,0 +1,23 @@
+﻿{% extends 'base.html' %}
+{% block content %}
+<div class="row g-4">
+<div class="col-md-8">
+<div class="card shadow-sm p-4">
+<h3>Welcome, {{ user }}</h3>
+<p class="text-muted">Your dashboard for Bangalore contractor services.</p>
+<div class="row g-3 mt-3">
+<div class="col-sm-6"><div class="card p-3"><strong>{{ contractor_count }}</strong><p class="mb-0 text-muted">Bangalore contractors</p></div></div>
+<div class="col-sm-6"><div class="card p-3"><strong>{{ user_count }}</strong><p class="mb-0 text-muted">Registered users</p></div></div>
+</div>
+</div>
+</div>
+<div class="col-md-4">
+<div class="card shadow-sm p-4">
+<h5>Quick actions</h5>
+<p class="mb-3">Browse top local contractors or add your own Bangalore service provider.</p>
+<a class="btn btn-primary w-100 mb-2" href="/contractors">Browse Contractors</a>
+<a class="btn btn-outline-primary w-100" href="/contractors">Add Contractor</a>
+</div>
+</div>
+</div>
+{% endblock %}
